@@ -1,0 +1,38 @@
+{% extends 'coach/base.html' %}
+{% load static %}
+{% block scripts %}<script src="{% static 'coach/resume.js' %}" defer></script>{% endblock %}
+{% block title %}Resume · Interview Coach{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">RESUME PRACTICE</p><h1>Prepare to discuss your skills</h1><p class="lead">Upload a PDF, review its text, then generate questions about the actual resume. No file goes to Gemini.</p></div>
+{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+<div class="two-col">
+    <div class="resume-stack">
+        <section class="panel"><h2>Extract PDF text locally</h2>
+            <form method="post" enctype="multipart/form-data">{% csrf_token %}
+                <div class="field"><label for="{{ pdf_form.pdf.id_for_label }}">Resume PDF</label>{{ pdf_form.pdf }}{{ pdf_form.pdf.errors }}<small>Text-bearing PDF, up to 5 MB and 20 pages. Scanned files need optional local OCR (README) or pasted text. Encrypted PDFs require an unlocked copy.</small></div>
+                <button name="action" value="extract" class="button secondary" type="submit">Extract text</button>
+            </form>
+        </section>
+        <section class="panel"><h2>Review text and start interview</h2>
+            <form method="post" autocomplete="off">{% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="field"><label for="{{ form.resume.id_for_label }}">{{ form.resume.label }}</label>{{ form.resume }}{{ form.resume.errors }}<small>Up to 12,000 characters. Remove names, contact details, IDs, addresses, confidential work and any sensitive information.</small></div>
+                {% include 'coach/setup_fields.html' %}
+                <div class="consent-box"><label class="check-label">{{ form.consent }} <span>{{ form.consent.label }}</span></label>{{ form.consent.errors }}
+                    <p class="micro">Free-tier inputs and responses may be used to improve Google's products and reviewed by humans. Consent is for this request only. <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noreferrer noopener">Provider terms</a>.</p>
+                </div>
+                <div class="actions"><button class="button" type="submit" name="action" value="local">Local practice →</button><button class="button secondary" type="submit" name="action" value="gemini" {% if not gemini_available %}disabled{% endif %}>Generate with Gemini →</button></div>
+                <p class="micro">{{ gemini_status }}</p>
+            </form>
+        </section>
+    </div>
+    <aside class="panel"><h2>How resume grounding works</h2>
+        <ol class="steps">
+            <li><strong>Extract and redact</strong><span>PDF parsing stays on your local server. Review the exact text to be sent.</span></li>
+            <li><strong>Local or Gemini</strong><span>Local follow-ups quote actual resume excerpts. Gemini uses the redacted text to generate distinct questions with evidence quotes checked against that text.</span></li>
+            <li><strong>Practice and review</strong><span>Each question has feedback, a score and a results summary. Resume question text is excluded from persistent history.</span></li>
+        </ol>
+        <p class="notice">Question grounding checks exact evidence, not the truth of a resume claim. This is a practice tool, not a hiring assessment.</p>
+    </aside>
+</div>
+{% endblock %}

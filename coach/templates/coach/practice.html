@@ -1,0 +1,25 @@
+{% extends 'coach/base.html' %}
+{% block title %}Practice · Interview Coach{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">PRACTICE</p><h1>Set up your interview</h1><p class="lead">Choose a format that matches the interview you want to prepare for.</p></div>
+<div class="two-col">
+    <section class="panel">
+        <h2>Session preferences</h2>
+        <form method="post" class="setup-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% include 'coach/setup_fields.html' %}
+            <button class="button" type="submit">Begin interview →</button>
+        </form>
+    </section>
+    <aside class="panel">
+        <h2>What to expect</h2>
+        <ol class="steps">
+            <li><strong>Choose HR, Technical, Coding or Mixed</strong><span>Programming language changes technical/coding questions. HR questions are language-independent.</span></li>
+            <li><strong>Type or dictate</strong><span>Speech requires supported on-device recognition. Coding answers are text or pseudocode; no code is executed.</span></li>
+            <li><strong>Choose local or Gemini feedback for each answer</strong><span>{{ gemini_status }}</span></li>
+            <li><strong>Review results</strong><span>Completed session summaries are saved in this browser.</span></li>
+        </ol>
+    </aside>
+</div>
+{% endblock %}

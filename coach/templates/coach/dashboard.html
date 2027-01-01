@@ -1,0 +1,20 @@
+{% extends 'coach/base.html' %}
+{% load static %}
+{% block title %}Dashboard · Interview Coach{% endblock %}
+{% block scripts %}<script src="{% static 'coach/dashboard.js' %}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR PROGRESS</p><h1>Practice dashboard</h1><p class="lead">Track completed sessions saved in this browser.</p></div>
+<div class="stats-grid">
+    <article class="panel stat"><span>Sessions completed</span><strong id="total-sessions">—</strong></article>
+    <article class="panel stat"><span>Average session score</span><strong id="avg-score">—</strong></article>
+    <article class="panel stat"><span>Best session score</span><strong id="best-score">—</strong></article>
+    <article class="panel stat"><span>Answers submitted</span><strong id="total-answers">—</strong></article>
+</div>
+<section class="panel history-panel">
+    <div class="panel-top"><h2>Session history</h2><button id="clear-history" class="button secondary compact" type="button" disabled>Clear history</button></div>
+    <p id="dashboard-status" class="micro" role="status"></p>
+    <div id="empty-history" class="empty-state"><h3>No completed sessions yet</h3><p>Finish a practice interview to see your results here.</p><a href="{% url 'coach:practice' %}" class="button">Start practicing</a></div>
+    <div id="history" class="history-list"></div>
+    <noscript><p class="notice">Enable JavaScript to read your browser's local history.</p></noscript>
+</section>
+{% endblock %}

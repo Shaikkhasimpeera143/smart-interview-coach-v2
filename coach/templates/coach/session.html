@@ -1,0 +1,57 @@
+{% extends 'coach/base.html' %}
+{% load static %}
+{% block title %}Interview Session · Interview Coach{% endblock %}
+{% block scripts %}<script src="{% static 'coach/session.js' %}" defer></script>{% endblock %}
+{% block content %}
+{{ config|json_script:"session-config" }}
+<div id="session-root" data-feedback-url="{% url 'coach:feedback' %}" data-dashboard-url="{% url 'coach:dashboard' %}">
+    <div class="page-heading"><p class="eyebrow">IN SESSION</p><h1>Your practice interview</h1><p class="lead">{{ config.track }} · {{ config.program }} · {{ config.level }} · {{ config.language }}</p></div>
+    <div class="source-line"><span class="status-pill">{{ config.question_source }}</span><span class="micro">{{ gemini_status }}</span></div>{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+    <noscript><p class="notice">JavaScript is required for the interactive session. Please enable it and return to practice.</p></noscript>
+    <div id="session-screen" class="two-col session-grid">
+        <section class="panel question-panel">
+            <div class="panel-top"><span id="position" class="muted"></span><span id="topic" class="status-pill"></span></div>
+            <div class="bar progress-bar" role="progressbar" id="progress" aria-label="Interview progress" aria-valuemin="0" aria-valuemax="{{ config.questions|length }}" aria-valuenow="0"><span id="progress-fill"></span></div>
+            <h2 id="question" class="question-text" lang="{{ config.language_code }}"></h2>
+            <form id="answer-form">
+                {% csrf_token %}
+                <label for="answer">Your answer</label>
+                <textarea id="answer" maxlength="3000" rows="8" placeholder="Write your answer here…" required></textarea>
+                <div class="answer-tools">
+                    <button id="speech" class="button secondary compact" type="button">Dictate</button>
+                    <span class="micro" id="length">0 / 3000</span>
+                </div>
+                <p id="speech-status" class="micro" role="status">Checking on-device speech support…</p>
+                <div class="consent-box" {% if not gemini_available %}hidden{% endif %}>
+                    <label class="check-label"><input type="checkbox" id="answer-consent"><span>I consent to send this question and my current answer to Google Gemini Free Tier. I have removed personal, sensitive and confidential information.</span></label>
+                    <p class="micro">Free-tier input and output may improve Google products, including human review. This consent resets for every answer and if the answer changes.</p>
+                </div>
+                <div class="actions"><button id="submit-answer" class="button" type="submit">Local feedback</button><button id="gemini-answer" class="button secondary" type="button" {% if not gemini_available %}disabled{% endif %}>Gemini feedback</button><button id="skip" class="button secondary" type="button">Skip</button></div>
+                <p class="error-text" id="answer-error" role="alert"></p>
+            </form>
+            <div id="next-area" hidden class="actions"><button id="next" type="button" class="button">Next question →</button></div>
+        </section>
+        <aside class="panel feedback-panel" aria-live="polite">
+            <h2>Answer feedback</h2>
+            <div id="feedback-empty"><p>Submit an answer to see the breakdown.</p><p class="micro">Local keyword matches and Gemini model judgments can be misleading. Neither executes code.</p></div>
+            <div id="feedback-details" hidden>
+                <div class="source-line"><span id="feedback-source" class="status-pill"></span></div><p id="feedback-message" class="micro" role="status"></p>
+                <div class="score-display"><span id="score" class="score-number"></span><span class="muted"> / 100</span></div>
+                <div id="components" class="component-list"></div>
+                <h3 id="matched-heading">Matched concepts</h3><ul id="matched" class="feedback-list"></ul>
+                <h3 id="missing-heading">Missing concepts</h3><ul id="missing" class="feedback-list"></ul>
+                <p id="evidence" class="micro"></p>
+                <h3>Suggestions</h3><ul id="suggestions" class="feedback-list"></ul>
+                <p id="tip" class="note"></p>
+            </div>
+        </aside>
+    </div>
+    <section id="results" hidden class="panel results-panel" tabindex="-1">
+        <div class="panel-top"><p class="eyebrow">SESSION COMPLETE</p><span class="status-pill" id="save-status"></span></div>
+        <h2>Interview results</h2><div class="score-display"><span class="score-number" id="average"></span><span class="muted"> / 100 average practice score</span></div>
+        <p class="micro" id="result-summary"></p>
+        <div id="review-list" class="review-list"></div>
+        <div class="actions"><a class="button" href="{% url 'coach:dashboard' %}">View dashboard</a><a class="button secondary" href="{% url 'coach:practice' %}">New session</a></div>
+    </section>
+</div>
+{% endblock %}

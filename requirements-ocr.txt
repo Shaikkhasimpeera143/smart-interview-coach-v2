@@ -1,0 +1,2 @@
+# Optional scanned PDF support; install manually, and install Tesseract separately.
+PyMuPDF>=1.25,<2

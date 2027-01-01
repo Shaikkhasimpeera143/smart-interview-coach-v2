@@ -1,0 +1,33 @@
+{% extends 'coach/base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">INTERVIEW PRACTICE</p>
+        <h1>Get ready for your next interview.</h1>
+        <p class="lead">Build confidence with curated HR, technical, coding and mixed questions, useful practice feedback, and a personal record of your progress.</p>
+        <div class="actions">
+            <a class="button" href="{% url 'coach:practice' %}">Start practicing <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="{% url 'coach:resume' %}">Practice from resume</a>
+        </div>
+        <p class="micro">Local practice needs no key. Gemini is optional and consent-gated.</p>
+    </div>
+    <aside class="panel hero-panel" aria-label="Example scoring rubric">
+        <div class="panel-top"><span class="eyebrow">LOCAL RUBRIC PREVIEW</span><span class="status-pill">Rule-based</span></div>
+        <h2>How your answer is scored</h2>
+        <div class="rubric-preview">
+            <div><span>Concept coverage</span><strong>60%</strong></div><div class="bar"><span style="width:60%"></span></div>
+            <div><span>Answer detail</span><strong>25%</strong></div><div class="bar"><span style="width:25%"></span></div>
+            <div><span>Explanation / example</span><strong>15%</strong></div><div class="bar"><span style="width:15%"></span></div>
+        </div>
+        <p class="micro">See which rubric terms matched and what you could add.</p>
+    </aside>
+</section>
+<section>
+    <h2 class="section-heading">Your practice toolkit</h2>
+    <div class="feature-grid">
+        <article class="panel feature"><span class="feature-icon" aria-hidden="true">⌘</span><h3>Interview practice</h3><p>HR, technical, coding and mixed modes with six programming languages, three difficulty levels and 5 or 10 questions.</p><a href="{% url 'coach:practice' %}">Choose a session →</a></article>
+        <article class="panel feature"><span class="feature-icon" aria-hidden="true">↗</span><h3>Progress dashboard</h3><p>Review completed sessions, scores and rubric results stored in this browser.</p><a href="{% url 'coach:dashboard' %}">View history →</a></article>
+        <article class="panel feature"><span class="feature-icon" aria-hidden="true">≡</span><h3>Resume prompts</h3><p>Extract a PDF locally, redact the text and practice resume-grounded questions.</p><a href="{% url 'coach:resume' %}">Upload resume →</a></article>
+    </div>
+</section>
+{% endblock %}

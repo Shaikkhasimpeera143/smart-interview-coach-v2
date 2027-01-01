@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="same-origin">
+    <title>{% block title %}Smart Interview Coach{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'coach/style.css' %}">
+    <script src="{% static 'coach/common.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+    <div class="header-inner">
+        <a class="brand" href="{% url 'coach:home' %}">
+            <span class="brand-mark" aria-hidden="true">IC</span>
+            <span>Interview<span class="brand-accent">Coach</span></span>
+        </a>
+        <button class="menu-toggle secondary" id="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menu</button>
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="{% url 'coach:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+            <a href="{% url 'coach:practice' %}" {% if request.resolver_match.url_name == 'practice' %}aria-current="page"{% endif %}>Practice</a>
+            <a href="{% url 'coach:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+            <a href="{% url 'coach:resume' %}" {% if request.resolver_match.url_name == 'resume' %}aria-current="page"{% endif %}>Resume</a>
+            <a href="{% url 'coach:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About</a>
+        </nav>
+    </div>
+</header>
+<main id="main" class="container">{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div class="footer-inner"><span>Smart Interview Coach</span><span>Local practice · Optional Gemini</span></div></footer>
+</body>
+</html>
